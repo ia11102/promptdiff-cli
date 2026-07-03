@@ -1,0 +1,11 @@
+[project]
+name = "promptdiff-cli"
+version = "0.1.0"
+description = "Line-oriented prompt revision diffing with removed-constraint flags."
+authors = [{ name = "ia11102" }]
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.scripts]
+promptdiff = "promptdiff.cli:main"
