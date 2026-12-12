@@ -15,6 +15,9 @@ class ConstraintDetectionTest(unittest.TestCase):
     def test_plain_prose_is_not_a_constraint(self):
         self.assertFalse(is_constraint('Use a neutral tone.'))
 
+    def test_marker_matching_ignores_case(self):
+        self.assertTrue(is_constraint('NEVER mention pricing.'))
+
 
 class DiffTextTest(unittest.TestCase):
     def test_changed_line_is_paired(self):
@@ -25,6 +28,10 @@ class DiffTextTest(unittest.TestCase):
     def test_removed_constraint_is_reported(self):
         result = diff_text('Do not mention pricing.', 'Mention pricing only when asked.')
         self.assertEqual(result['removed_constraints'], ['Do not mention pricing.'])
+
+    def test_removed_constraint_survives_extra_spacing(self):
+        result = diff_text('Do  not mention pricing.', 'Mention pricing only when asked.')
+        self.assertEqual(result['removed_constraints'], ['Do  not mention pricing.'])
 
     def test_render_uses_stable_prefixes(self):
         result = diff_text('Alpha', 'Beta')
